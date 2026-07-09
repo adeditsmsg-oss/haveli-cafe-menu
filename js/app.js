@@ -1043,15 +1043,15 @@ function callWaiter() {
    23. Auto Review Popup
    ============================================================ */
 function initAutoReviewPopup() {
-  // First popup after 30 seconds of loading
+  // First popup after 60 seconds of loading
   setTimeout(() => {
     triggerReviewPopup();
-  }, 30000);
+  }, 60000);
 
-  // Repeat checks every 30 seconds
+  // Repeat checks every 60 seconds
   reviewPopupInterval = setInterval(() => {
     triggerReviewPopup();
-  }, 30000);
+  }, 60000);
 }
 
 function triggerReviewPopup() {
