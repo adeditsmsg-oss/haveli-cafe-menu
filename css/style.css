@@ -2286,129 +2286,7 @@ textarea {
     width: 90px;
   }
 
-  .hero__cta {
-    flex-direction: column;
-  }
 
-  .hero__cta .btn-primary,
-  .hero__cta .btn-outline {
-    width: 100%;
-    max-width: 280px;
-  }
-
-  /* Grids */
-  .featured-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-card {
-    min-height: 300px;
-  }
-
-  .menu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .why-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .footer__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-
-  /* Review carousel */
-  .review-card {
-    min-width: 100%;
-  }
-
-  .reviews-summary {
-    padding: 24px 20px;
-  }
-
-  .reviews-summary__rating {
-    font-size: 3rem;
-  }
-
-  .reviews-header {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .reviews-header .section-title {
-    text-align: center;
-  }
-
-  /* Promo */
-  .promo-banner {
-    margin: 0 16px;
-    padding: 32px 20px;
-    border-radius: var(--radius-lg);
-  }
-
-  .promo-banner__title {
-    font-size: 1.4rem;
-  }
-
-  .promo-banner__image {
-    width: 160px;
-    height: 160px;
-  }
-
-  /* Section padding */
-  .featured-section,
-  .menu-section,
-  .why-section,
-  .reviews-section,
-  .testimonials-section,
-  .contact-section {
-    padding: 56px 0;
-  }
-
-  .menu-section {
-    padding: 56px 0 24px;
-  }
-
-  /* Category nav */
-  .category-nav__inner {
-    padding: 4px 16px;
-  }
-
-  .category-pill {
-    padding: 8px 18px;
-    font-size: 0.82rem;
-  }
-
-  /* Map */
-  .map-wrapper {
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius-lg);
-  }
-
-  .map-section {
-    padding: 0 16px 56px;
-  }
-
-  /* Modal */
-  .review-modal {
-    padding: 28px 24px;
-    border-radius: var(--radius-lg);
-  }
-
-  .star-rating__star {
-    font-size: 2rem;
-  }
 
   /* Footer */
   .footer {
@@ -2443,6 +2321,83 @@ textarea {
     height: 42px;
     left: 16px;
     font-size: 1rem;
+  }
+
+  /* 3-column mobile menu grid overrides */
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .menu-card {
+    border-radius: var(--radius-sm);
+  }
+
+  .menu-card__image-wrapper {
+    aspect-ratio: 1 / 1;
+  }
+
+  .menu-card__badge {
+    top: 6px;
+    right: 6px;
+    font-size: 0.65rem;
+    padding: 3px 6px;
+  }
+
+  .menu-card__info {
+    padding: 8px;
+  }
+
+  .menu-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .menu-card__name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    height: 2.5em;
+    overflow: hidden;
+  }
+
+  .menu-card__indicator {
+    width: 12px;
+    height: 12px;
+    border-width: 1.5px;
+    margin-top: 0;
+  }
+
+  .menu-card__indicator span {
+    width: 4px;
+    height: 4px;
+  }
+
+  .menu-card__description {
+    display: none !important;
+  }
+
+  .menu-card__footer {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .menu-card__price {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .menu-card__add-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 5px 0;
+    font-size: 0.72rem;
   }
 }
 
@@ -2531,22 +2486,7 @@ textarea {
     padding: 28px 20px;
   }
 
-  .menu-card__info {
-    padding: 16px;
-  }
 
-  .menu-card__name {
-    font-size: 0.98rem;
-  }
-
-  .menu-card__price {
-    font-size: 1.1rem;
-  }
-
-  .menu-card__add-btn {
-    padding: 7px 16px;
-    font-size: 0.82rem;
-  }
 
   /* Promo */
   .promo-banner {
