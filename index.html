@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Haveli Café — Where tradition meets taste. Explore our premium digital menu featuring authentic Indian cuisine, refreshing mocktails, tandoori kebabs, creamy gravies, and more. Order now!">
+  <meta name="keywords" content="Haveli Café, Indian restaurant, café menu, tandoori, kebab, mocktail, coffee, digital menu, food delivery">
+  <meta name="author" content="Haveli Café">
+  <meta name="theme-color" content="#F5A623">
+  <meta property="og:title" content="Haveli Café — Premium Digital Menu">
+  <meta property="og:description" content="Discover authentic Indian flavors at Haveli Café. Browse our full menu, read reviews, and experience the taste of tradition.">
+  <meta property="og:type" content="website">
+  <title>Haveli Café — Where Tradition Meets Taste</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+</head>
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <p style="margin-top: 24px; font-family: 'Playfair Display', serif; font-style: italic; color: var(--primary); font-size: 1.2rem; letter-spacing: 1px;">Haveli Café</p>
+  </div>
+
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#" class="header__logo" id="header-logo">
+        <img src="assets/logo.png" alt="Haveli Café Logo">
+      </a>
+
+      <nav class="header__nav" id="header-nav">
+        <a href="#menu">Menu</a>
+        <a href="#featured">Featured</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+919876543210" class="btn-outline btn-sm" id="header-call-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call
+        </a>
+        <button class="btn-primary btn-sm" id="header-review-btn" onclick="openReviewModal()">
+          ⭐ Rate Us
+        </button>
+      </div>
+
+      <button class="hamburger" id="mobile-menu-toggle" aria-label="Toggle menu">
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu__header">
+      <div class="header__logo">
+        <img src="assets/logo.png" alt="Haveli Café Logo">
+      </div>
+    </div>
+    <nav class="mobile-menu__nav">
+      <a href="#menu" class="mobile-menu__link">🍽️ Our Menu</a>
+      <a href="#featured" class="mobile-menu__link">⭐ Featured Items</a>
+      <a href="#reviews" class="mobile-menu__link">💬 Reviews</a>
+      <a href="#why-us" class="mobile-menu__link">✨ Why Choose Us</a>
+      <a href="#contact" class="mobile-menu__link">📍 Contact</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <button class="btn-primary" onclick="openReviewModal()" style="width: 100%;">⭐ Rate Your Experience</button>
+      <div style="display: flex; gap: 12px; margin-top: 12px;">
+        <a href="tel:+919876543210" class="btn-outline" style="flex: 1; text-align: center;">📞 Call</a>
+        <a href="https://wa.me/919876543210" target="_blank" class="btn-secondary" style="flex: 1; text-align: center;">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__particles">
+      <span class="hero__particle" style="left: 10%; top: 20%; animation-delay: 0s;"></span>
+      <span class="hero__particle" style="left: 80%; top: 30%; animation-delay: 1.5s;"></span>
+      <span class="hero__particle" style="left: 50%; top: 60%; animation-delay: 3s;"></span>
+      <span class="hero__particle" style="left: 25%; top: 70%; animation-delay: 0.8s;"></span>
+      <span class="hero__particle" style="left: 70%; top: 15%; animation-delay: 2.2s;"></span>
+    </div>
+
+    <div class="hero__content container">
+      <div class="hero__badge animate-on-scroll">
+        <span>🔥</span> Premium Indian Dining Experience
+      </div>
+
+      <img src="assets/logo.png" class="hero__logo animate-on-scroll" alt="Haveli Café Logo">
+      <h1 class="hero__title animate-on-scroll" style="display: none;">Haveli Café</h1>
+      <p class="hero__tagline animate-on-scroll">Where tradition meets taste</p>
+
+      <p class="hero__subtitle animate-on-scroll">
+        Discover authentic Indian flavors crafted with love — from sizzling tandoori kebabs to refreshing mocktails, every dish tells a story.
+      </p>
+
+      <div class="hero__cta animate-on-scroll">
+        <a href="#menu" class="btn-primary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+          Explore Menu
+        </a>
+        <a href="tel:+919876543210" class="btn-secondary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+
+      <div class="hero__rating animate-on-scroll" id="hero-rating">
+        <div class="hero__rating-stars">★★★★★</div>
+        <div class="hero__rating-info">
+          <strong>4.5</strong> / 5
+          <span>Google Rating · 500+ Reviews</span>
+        </div>
+      </div>
+
+      <div class="hero__stats animate-on-scroll">
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="90" data-suffix="+">0</span>
+          <span class="hero__stat-label">Menu Items</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="500" data-suffix="+">0</span>
+          <span class="hero__stat-label">Happy Customers</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-count="4" data-suffix=".5★">0</span>
+          <span class="hero__stat-label">Google Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#menu" class="hero__scroll-indicator" aria-label="Scroll to menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </section>
+
+  <!-- ========== CATEGORY NAVIGATION (STICKY) ========== -->
+  <nav class="category-nav" id="category-nav">
+    <div class="category-nav__inner container" id="category-pills">
+      <!-- Dynamically populated by JS -->
+    </div>
+  </nav>
+
+  <!-- ========== FEATURED ITEMS ========== -->
+  <section class="featured-section" id="featured">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Chef's Picks & Bestsellers</h2>
+        <p class="section-subtitle">Handpicked favorites loved by our guests — the very best of Haveli Café</p>
+      </div>
+      <div class="featured-grid" id="featured-grid">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROMO BANNER ========== -->
+  <section class="promo-banner-section" id="offers">
+    <div class="container">
+      <div class="promo-banner animate-on-scroll">
+        <div class="promo-banner__content">
+          <span class="promo-banner__tag">🏷️ Limited Time Offer</span>
+          <h2 class="promo-banner__title">Get 20% OFF<br>on your first visit!</h2>
+          <p class="promo-banner__subtitle">Show this page at the counter to avail the discount. Valid for dine-in only.</p>
+          <a href="tel:+919876543210" class="btn-secondary btn-lg promo-banner__cta">
+            Order Now →
+          </a>
+        </div>
+        <div class="promo-banner__image">
+          <div class="promo-banner__circle"></div>
+          <span class="promo-banner__emoji" style="font-size: 5rem;">🍔</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FULL MENU ========== -->
+  <section class="menu-main" id="menu">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-subtitle">Explore our complete collection of authentic Indian dishes, refreshing beverages, and irresistible snacks — all freshly prepared to perfection</p>
+      </div>
+      <div id="menu-container">
+        <!-- Dynamically populated by JS from Google Sheet -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="why-section" id="why-us">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Why Choose Haveli Café</h2>
+        <p class="section-subtitle">We pour love into every dish — here's what makes us special</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card animate-on-scroll">
+          <div class="why-card__icon">🌿</div>
+          <h3 class="why-card__title">Fresh Ingredients</h3>
+          <p class="why-card__text">We source the freshest vegetables, spices, and premium meats daily to ensure every dish bursts with authentic flavor.</p>
+        </div>
+        <div class="why-card animate-on-scroll">
+          <div class="why-card__icon">⚡</div>
+          <h3 class="why-card__title">Quick Service</h3>
+          <p class="why-card__text">From kitchen to table in minutes. Our efficient team ensures you spend less time waiting and more time savoring.</p>
+        </div>
+        <div class="why-card animate-on-scroll">
+          <div class="why-card__icon">🧼</div>
+          <h3 class="why-card__title">Hygienic Kitchen</h3>
+          <p class="why-card__text">Our FSSAI-certified kitchen maintains the highest hygiene standards. Your health and safety are our top priority.</p>
+        </div>
+        <div class="why-card animate-on-scroll">
+          <div class="why-card__icon">💰</div>
+          <h3 class="why-card__title">Affordable Prices</h3>
+          <p class="why-card__text">Premium dining without the premium price tag. Enjoy restaurant-quality food at prices that won't break the bank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GOOGLE REVIEWS ========== -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">What Our Guests Say</h2>
+        <p class="section-subtitle">Real reviews from real food lovers — see why Haveli Café is the talk of the town</p>
+      </div>
+
+      <div class="reviews-content">
+        <!-- Reviews Summary Card -->
+        <div class="reviews-summary animate-on-scroll">
+          <div class="reviews-summary__left">
+            <span class="reviews-summary__rating">4.5</span>
+            <div class="reviews-summary__stars">★★★★★</div>
+            <p class="reviews-summary__count">Based on 500+ reviews</p>
+            <div class="reviews-summary__source">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Google Reviews
+            </div>
+          </div>
+          <div class="reviews-summary__right">
+            <div class="rating-bars">
+              <div class="rating-bar">
+                <span class="rating-bar__label">5 ★</span>
+                <div class="rating-bar__track"><div class="rating-bar__fill" style="width: 72%;"></div></div>
+                <span class="rating-bar__count">360</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-bar__label">4 ★</span>
+                <div class="rating-bar__track"><div class="rating-bar__fill" style="width: 18%;"></div></div>
+                <span class="rating-bar__count">90</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-bar__label">3 ★</span>
+                <div class="rating-bar__track"><div class="rating-bar__fill" style="width: 6%;"></div></div>
+                <span class="rating-bar__count">30</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-bar__label">2 ★</span>
+                <div class="rating-bar__track"><div class="rating-bar__fill" style="width: 3%;"></div></div>
+                <span class="rating-bar__count">12</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-bar__label">1 ★</span>
+                <div class="rating-bar__track"><div class="rating-bar__fill" style="width: 1%;"></div></div>
+                <span class="rating-bar__count">8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Carousel -->
+        <div class="review-carousel animate-on-scroll" id="review-carousel">
+          <div class="review-carousel__track" id="review-carousel-track">
+            <!-- Dynamically populated by JS -->
+          </div>
+          <div class="review-carousel__dots" id="review-carousel-dots">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+
+        <!-- Review Actions -->
+        <div class="reviews-actions animate-on-scroll">
+          <button class="btn-primary btn-lg" onclick="openReviewModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Write a Review
+          </button>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJy59wIAxbHToREI5jtFqa6s8" target="_blank" class="btn-outline btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Review on Google
+          </a>
+          <a href="https://maps.google.com/?cid=14969818750363111440" target="_blank" class="btn-outline btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Customer Testimonials</h2>
+        <p class="section-subtitle">Stories from our beloved regulars</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-card__quote">"</div>
+          <p class="testimonial-card__text">Haveli Café has become my go-to spot for weekend brunches. The Paneer Butter Masala is to die for, and the ambience is perfect for catching up with friends!</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">RK</div>
+            <div>
+              <strong class="testimonial-card__name">Ritu Kumari</strong>
+              <div class="testimonial-card__stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-card__quote">"</div>
+          <p class="testimonial-card__text">The mocktails here are absolutely incredible — the Haveli Fizz is unlike anything I've tried before. Perfectly balanced and refreshing. A must-visit café!</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">SM</div>
+            <div>
+              <strong class="testimonial-card__name">Sourav Mondal</strong>
+              <div class="testimonial-card__stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-card__quote">"</div>
+          <p class="testimonial-card__text">As a foodie, I've tried many cafés but Haveli stands out. The Butter Chicken is restaurant-level quality at a fraction of the cost. Highly recommended!</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">DP</div>
+            <div>
+              <strong class="testimonial-card__name">Deepa Patel</strong>
+              <div class="testimonial-card__stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT & BUSINESS HOURS ========== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Visit Us</h2>
+        <p class="section-subtitle">We'd love to have you — come say hello!</p>
+      </div>
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info animate-on-scroll">
+          <h3 class="contact-info__heading">Contact Information</h3>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">📍</div>
+            <div>
+              <strong>Address</strong>
+              <p>Haveli Café, Main Road, Near City Center, West Bengal, India</p>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">📞</div>
+            <div>
+              <strong>Phone</strong>
+              <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:hello@havelicafe.com">hello@havelicafe.com</a></p>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">💬</div>
+            <div>
+              <strong>WhatsApp</strong>
+              <p><a href="https://wa.me/919876543210" target="_blank">Chat with us on WhatsApp</a></p>
+            </div>
+          </div>
+          <div class="contact-info__socials">
+            <a href="#" class="contact-info__social" aria-label="Instagram" title="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+            </a>
+            <a href="#" class="contact-info__social" aria-label="Facebook" title="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="contact-info__social" aria-label="YouTube" title="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13C5.12 19.56 12 19.56 12 19.56s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="hours-card animate-on-scroll">
+          <h3 class="hours-card__heading">Business Hours</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr><td>Monday</td><td>10:00 AM – 11:00 PM</td></tr>
+              <tr><td>Tuesday</td><td>10:00 AM – 11:00 PM</td></tr>
+              <tr><td>Wednesday</td><td>10:00 AM – 11:00 PM</td></tr>
+              <tr><td>Thursday</td><td>10:00 AM – 11:00 PM</td></tr>
+              <tr><td>Friday</td><td>10:00 AM – 11:30 PM</td></tr>
+              <tr><td>Saturday</td><td>10:00 AM – 11:30 PM</td></tr>
+              <tr><td>Sunday</td><td>10:00 AM – 11:30 PM</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-card__note">
+            🎉 Open all days including holidays
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GOOGLE MAP ========== -->
+  <section class="map-section" id="map">
+    <div class="container">
+      <div class="map-wrapper animate-on-scroll">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.123!2d88.123!3d22.123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDA3JzIzLjAiTiA4OMKwMDcnMjMuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Haveli Café Location on Google Maps">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand Column -->
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <img src="assets/logo.png" alt="Haveli Café Logo" style="height: 48px; width: auto;">
+          </div>
+          <p class="footer__description">
+            Haveli Café — where every bite is a celebration of authentic Indian flavors. From tandoori perfection to refreshing mocktails, we serve tradition with a modern twist.
+          </p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13C5.12 19.56 12 19.56 12 19.56s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer__links-col">
+          <h4 class="footer__heading">Quick Links</h4>
+          <ul class="footer__links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#featured">Featured</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer__links-col">
+          <h4 class="footer__heading">Categories</h4>
+          <ul class="footer__links">
+            <li><a href="#menu">Mocktails</a></li>
+            <li><a href="#menu">Kebabs</a></li>
+            <li><a href="#menu">Gravies</a></li>
+            <li><a href="#menu">Snacks</a></li>
+            <li><a href="#menu">Coffee</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer__links-col">
+          <h4 class="footer__heading">Get in Touch</h4>
+          <ul class="footer__links footer__contact-list">
+            <li>📞 <a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li>✉️ <a href="mailto:hello@havelicafe.com">hello@havelicafe.com</a></li>
+            <li>📍 Main Road, City Center</li>
+            <li>🕐 10 AM – 11 PM Daily</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2025 Haveli Café. All rights reserved. Made with ❤️ for food lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== FLOATING BUTTONS ========== -->
+  <a href="https://wa.me/919876543210?text=Hi%20Haveli%20Caf%C3%A9!%20I%20would%20like%20to%20know%20more%20about%20your%20menu."
+     target="_blank"
+     class="floating-whatsapp"
+     id="floating-whatsapp"
+     aria-label="Chat on WhatsApp"
+     title="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <a href="tel:+919876543210"
+     class="floating-call"
+     id="floating-call"
+     aria-label="Call us"
+     title="Call Haveli Café">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+  <button class="floating-review-badge"
+          id="floating-review-badge"
+          onclick="openReviewModal()"
+          aria-label="Rate us"
+          title="Rate Haveli Café">
+    ⭐ Rate Us
+  </button>
+
+  <button class="back-to-top"
+          id="back-to-top"
+          aria-label="Back to top"
+          title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="js/app.js"></script>
+</body>
+</html>
