@@ -54,6 +54,8 @@ let categoryOrder = [];
 let activeCategory = 'All';
 let reviewAutoPlayTimer = null;
 let currentReviewIndex = 0;
+let feedbackSubmitted = false;
+let reviewPopupInterval = null;
 
 
 /* ============================================================
@@ -767,6 +769,8 @@ function handleStarClick(rating) {
 
   setTimeout(() => {
     if (rating >= 4) {
+      feedbackSubmitted = true;
+      if (reviewPopupInterval) clearInterval(reviewPopupInterval);
       showReviewStep('review-step-redirect');
       setTimeout(() => {
         window.open(GOOGLE_REVIEW_URL, '_blank');
@@ -780,6 +784,8 @@ function handleStarClick(rating) {
 
 function submitFeedback(formData) {
   console.log('Feedback submitted:', formData);
+  feedbackSubmitted = true;
+  if (reviewPopupInterval) clearInterval(reviewPopupInterval);
   showReviewStep('review-step-thankyou');
   setTimeout(closeReviewModal, 3000);
 }
@@ -829,27 +835,7 @@ function initScrollAnimations() {
    15. Floating Action Buttons
    ============================================================ */
 function initFloatingButtons() {
-  const whatsappBtn = document.getElementById('whatsapp-btn');
-  const callBtn = document.getElementById('call-btn');
-  const rateBtn = document.getElementById('rate-btn');
   const backToTop = document.getElementById('back-to-top');
-
-  if (whatsappBtn) {
-    whatsappBtn.addEventListener('click', () => {
-      const message = encodeURIComponent('Hi Haveli Café! I\'d like to place an order.');
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
-    });
-  }
-
-  if (callBtn) {
-    callBtn.addEventListener('click', () => {
-      window.location.href = `tel:${PHONE_NUMBER.replace(/\s/g, '')}`;
-    });
-  }
-
-  if (rateBtn) {
-    rateBtn.addEventListener('click', openReviewModal);
-  }
 
   if (backToTop) {
     window.addEventListener('scroll', () => {
@@ -1023,8 +1009,34 @@ function animateCounters() {
 
 
 /* ============================================================
-   21. Initialization
+   22. Auto Review Popup
    ============================================================ */
+function initAutoReviewPopup() {
+  // First popup after 15 seconds of loading
+  setTimeout(() => {
+    triggerReviewPopup();
+  }, 15000);
+
+  // Repeat checks every 15 seconds
+  reviewPopupInterval = setInterval(() => {
+    triggerReviewPopup();
+  }, 15000);
+}
+
+function triggerReviewPopup() {
+  if (feedbackSubmitted) {
+    if (reviewPopupInterval) clearInterval(reviewPopupInterval);
+    return;
+  }
+
+  const overlay = document.querySelector('.modal-overlay');
+  if (overlay && overlay.classList.contains('active')) {
+    return; // Already open, don't interrupt
+  }
+
+  openReviewModal();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   fetchMenuData();
   initReviewCarousel();
@@ -1033,4 +1045,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initHeaderScroll();
   initSmoothScroll();
+  initAutoReviewPopup();
 });
