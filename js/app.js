@@ -1012,15 +1012,15 @@ function animateCounters() {
    22. Auto Review Popup
    ============================================================ */
 function initAutoReviewPopup() {
-  // First popup after 15 seconds of loading
+  // First popup after 30 seconds of loading
   setTimeout(() => {
     triggerReviewPopup();
-  }, 15000);
+  }, 30000);
 
-  // Repeat checks every 15 seconds
+  // Repeat checks every 30 seconds
   reviewPopupInterval = setInterval(() => {
     triggerReviewPopup();
-  }, 15000);
+  }, 30000);
 }
 
 function triggerReviewPopup() {
