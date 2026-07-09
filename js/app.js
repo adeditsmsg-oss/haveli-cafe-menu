@@ -1009,7 +1009,38 @@ function animateCounters() {
 
 
 /* ============================================================
-   22. Auto Review Popup
+   22. Call the Waiter Action
+   ============================================================ */
+function callWaiter() {
+  // Check if a toast is already active to prevent duplicates
+  if (document.querySelector('.waiter-toast')) return;
+
+  const toast = document.createElement('div');
+  toast.className = 'waiter-toast';
+  toast.innerHTML = `
+    <div class="waiter-toast__content">
+      <span class="waiter-toast__icon">🛎️</span>
+      <div class="waiter-toast__text">
+        <strong>Waiter Called!</strong>
+        <span>A staff member will assist you shortly.</span>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(toast);
+  
+  // Trigger animation state
+  setTimeout(() => toast.classList.add('active'), 50);
+  
+  // Auto dismiss after 4 seconds
+  setTimeout(() => {
+    toast.classList.remove('active');
+    setTimeout(() => toast.remove(), 400);
+  }, 4000);
+}
+
+
+/* ============================================================
+   23. Auto Review Popup
    ============================================================ */
 function initAutoReviewPopup() {
   // First popup after 30 seconds of loading

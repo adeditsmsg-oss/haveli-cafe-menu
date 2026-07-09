@@ -3116,6 +3116,62 @@ textarea {
 }
 
 /* ==========================================================
+   WAITER TOAST STYLES
+   ========================================================== */
+.waiter-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translate(-50%, 40px);
+  z-index: 11000;
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+  width: 90%;
+  max-width: 400px;
+}
+
+.waiter-toast.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.waiter-toast__content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.waiter-toast__icon {
+  font-size: 1.8rem;
+  animation: bounce 1.2s ease infinite;
+}
+
+.waiter-toast__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.waiter-toast__text strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.waiter-toast__text span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 2px;
+}
+
+/* ==========================================================
    PRINT STYLES
    ========================================================== */
 @media print {
